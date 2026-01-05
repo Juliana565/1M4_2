@@ -1,0 +1,11 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{\nonumberline 1M4 Fallversuch mit Digital-Zähler und Oszilloskop}{1}{section*.3}%
+\contentsline {subsection}{\nonumberline Versuchsaufbau}{2}{subsection*.5}%
+\contentsline {subsection}{\nonumberline Versuchsdurchführung}{5}{subsection*.9}%
+\contentsline {paragraph}{\nonumberline Einstellungen am Oszilloskop:}{6}{paragraph*.11}%
+\contentsline {paragraph}{\nonumberline Messbereich}{6}{paragraph*.13}%
+\contentsline {subsection}{\nonumberline Beispielmessung am Oszilloskop}{8}{subsection*.16}%
+\contentsline {subsection}{\nonumberline Messdaten Oszillopskop}{11}{subsection*.21}%
+\contentsline {subsection}{\nonumberline Bestimmung der Zeitmittelwerte und statistischen Unsicherheiten}{12}{subsection*.24}%
+\contentsline {subsection}{\nonumberline Gesamtunsicherheit der Zeitmessung}{13}{subsection*.29}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

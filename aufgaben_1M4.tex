@@ -1,0 +1,534 @@
+\section{1M4 Fallversuch mit Digital-Zähler und Oszilloskop}
+
+\begin{aufgabe}{Grundlagen}
+  Beschreiben Sie knapp die physikalischen Grundlagen des
+  Versuchs. Achten Sie dabei darauf, dass Sie alle im Folgenden
+  benötigten Formeln einführen und die darin vorkommenden
+  Formelzeichen definieren. Die Formeln müssen und sollen nicht
+  hergeleitet werden. (Beachten Sie, dass es hier nur um die
+  physikalischen Grundlagen des Versuchs geht. Formeln zur
+  statistischen Datenauswertung geben Sie bitte jeweils an der Stelle
+  in der Auswertung an, wo Sie sie zum ersten Mal benötigen.)
+\end{aufgabe}
+
+
+Im freien Fall wirkt auf einen Körper der Masse $m$ nur die Gravitationskraft $F_g = m\cdot g$, wodurch er mit der Erdbeschleunigung $g$ gleichmäßig nach unten beschleunigt wird. Die Formel folgt aus dem zweiten Netwonschen Axiom $F = m \cdot a$, mit $a(t) = g$. Die Bewegung entlang der Vertikalen kann als gradlinig gleichmäßig beschleunigte Bewegung $\frac{d^2 s}{dt^2}$ beschrieben werden. Für eine konstante Beschleunigung ergibt sich die allgemeine kinematische Gleichung aus dem zweifachen integrieren der Beschleunigung nach der Zeit $t$: \newline 
+$ s(t) = s_0 + v_0t + \frac{1}{2}at^2$, 
+bzw. wenn wir $a(t) = g$ einsetzen: 
+ 
+\begin{equation}
+s(t) = s_0 + v_0t+\frac{1}{2}gt^2
+\label{eq:weg_zeit}
+\end{equation}
+
+Die hier verwendeten Größen sind definiert als: 
+
+\begin{itemize}
+	\item $s(t)$: Die zum Zeitpunkt $t$ zurückgelegte Strecke [\si{\meter}].
+	\item $s_0$: Der Anfangsweg [\si{\meter}].
+	\item $v_0$: Die Anfangsgeschwindigkeit des Körpers zum Zeitpunkt $t = 0$ [\si{\meter\per\second}].
+	\item $g$: Die lokale Erdbeschleunigung [\si{\meter\per\second\squared}}].
+\end{itemize}
+
+Für die Auswertung passen wir die theoretische Kurve an ein Polynom zweiten Grades der Form $s(t) = at^2 + bt + c$ an die Messdaten an, womit wir durch einen Koeffizientenvergleich mit Gleichung \eqref{eq:weg_zeit} die Erdbeschleunigung bestimmen können: 
+$$ a = \frac{1}{2}g \text{,		  } b = v_0 \text{,		} c = s_0.$$ 
+Daraus folgt, dass wir die Erdbeschleunigung aus dem Parameter $a$ wie in Gleichung \ref{eq:Koeffizientenvergleich_g} bestimmen können. 
+\begin{equation}
+	g = 2a
+	\label{eq:Koeffizientenvergleich_g}
+\end{equation}
+Dieser Zusammenhang bildet die Grundlage für die Bestimmung der Erdbeschleunigung aus in unserem Versuch aufgenommene Zeit-Ort-Beziehung des frei fallenden Körpers.  
+
+
+
+
+
+
+
+
+
+
+
+\begin{aufgabe}{Versuchsaufbau und Versuchsdurchführung}
+  Beschreibung des Versuchsaufbaus einschließlich beschrifteter Skizze
+  oder Foto. Beschreibung der Versuchsdurchführung: Handgriffe an der
+  Apparatur, verwendete Messwerterfassungseinstellungen, Messbereiche,
+  Triggerbedingungen, etc.
+\end{aufgabe}
+
+\subsection{Versuchsaufbau}
+Der Versuchsaufbau besteht aus einer senkrecht montierten Stativstange mit der Länge von etwa \SI{1}{\meter}, die auf einer stabilen Grundplatte befestigt ist. In der Grundplatte ist eine Auffangplatte integriert, die im Versuch als Stoppschalter für die Zeitmessung verwendet wird. (siehe Abbildung \ref{fig:aufbau}).
+
+\newpage 
+An der Stange befindet sich eine höhenverstellbare Startkonsole, diese wird mithilfe eines Arretierhebels fixiert. Die Konsole enthält 
+\begin{itemize}
+	\item einen Mikro-Elektromagneten, der die Stahlkugel in der Startposition fixiert
+	\item drei Kontaktstifte, die mit der leitenden Oberfläche der Kugel einen Start-Stromkreis schließen (und damit den elektrischen Startkontakt bilden). 
+\end{itemize}
+
+Unterhalb des elektromagnetischen Halters befindet sich eine mechanische Zentrierung, die sicherstellt, das die Kugel beim Loslassen ohne seitliche Ablenkung entlang der Falllinie nach unten fällt. 
+Die Auffangplatte am Boden wird als Stopp-Schalter verwendet, der beim Aufprall der Kugel kurzzeitig öffnet. Dies beendet dann die Zeitmessung. 
+
+Die Zeitmessung erfolgt parallel über zwei Messgeräte: 
+\begin{enumerate}
+	\item \textbf{Digital-Zähler:} Das ist ein elektronischer Zeitmesser, der direkt die Zeitdifferenz zwischen 			Start- und Stoppsignal als Fallzeit anzeigt ($\Delta t$). Die zeitliche Auflösung des Zählers beträgt ± 			\SI{0.5}{\milli\second}.
+	\item \textbf{Oszilloskop:} Das Messgerät ermöglicht eine graphische Analyse der Signale, womit uns eine 		genauere Bestimmung der Zeitdifferenz anhand der Signalflanken möglich ist. Das Startsignal und die 		Masse haben wir dabei mit \textit{Kanal 1} verbunden, das Stoppsignal mit \textit{Kanal 2}. 
+\end{enumerate}
+
+Dabei bildet den Beginn der Zeitmessung der Startkontakt im Haltemagneten, sodass die Messung automatisch mit dem Loslassen der Kugel startet und beim Auftreffen auf den untern Sensor endet. 
+\newpage
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.0 \textwidth]{skizze_aufbau.jpg}
+    	\caption{Schematischer Versuchsaufbau des Fallgeräts mit angeschlossenem Digital-Zähler und Oszilloskop.}
+    	\label{fig:aufbau}
+\end{figure}	
+
+
+\newpage 
+Die Fallhöhe $h$ wird über eine an der Stativstange angebrachte Millieterskala eingestellt und abgelesen. Zusätzlich wird jede eingestellte Höhe noch einmal mit einem Maßband nachgemessen, um systematische Ablesefehler zu minimieren. Die Höhe wird wie in der Abbildung \ref{fig:höhe} jeweils von der Unterkante der Kugel in der Startposition bis zur Auffangplatte gemessen. Dies entspricht der oberen Bohrungskante der Startkonsole. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8 \textwidth]{länge_aufbau.jpg} 
+    	\caption{Höhenmessung}
+    	\label{fig:höhe}
+\end{figure}	
+Der einstellbare Fallhöhenbereich liegt dabei bei etwa \Si{5}{\centi\meter} und \SI{90}{\centi\meter}.
+
+
+
+\subsection{Versuchsdurchführung}
+Zuerst stellen wir die gewünschte Fallhöhe $h$ durch Lösen des Arretierhebels und Verschieben der Startkonsole an der Millimeterskala ein und überprüfen die Länge noch mal mit dem Maßband. Die Messung mit dem Oszilloskop und des Digital-Zählers haben wir gleichzeitig durchgeführt. Zu Beginn stellen wir einmal alle Triggerbedingungen am Oszilloskop ein: 
+\begin{verbatim}
+	 Flankentriggerung (Edge) auf Kanal 1 (Startsignal) auf positiver Flanke
+	 \textit{Single Sequence}
+	 Modus: Normal 
+	 Kopplung: DC
+\end{verbatim}
+
+\newpage 
+
+Der Ablauf einer Einzelmessung besteht aus vier weiteren Schritten: 
+\begin{enumerate}
+	\item Die Stahlkugel drücken wir in die Halterung, bis der Elektromagnet sie hält und die Kontaktstifte den 		Startstromkreis schließen. Dabei wird der Digitalzähler automatisch zurückgesetzt. 
+	\item Das Oszilloskop setzen wir in den Bereitschaftsmodus (\textit{" Single Sequence"}). 
+	\item Durch vorsichtiges Betätigen des Auslösehebels unterbrechen wir der Magnetstrom, womit die Kugel 		nach unten fällt. Dabei haben wir darauf geachtet, die Kugel nicht zusätzlich anzustoßen. Ansonsten 		erhält die Kugel eine (hohe) Anfangsgeschwindigkeit, welche später bei der Auswertung den 				aufkommenden Fehler erhöht.  Wir wollen also eine möglichst vernachlässigbare 						Anfangsgeschwindigkeit $v_0 \approx 0$. 
+	\item Nach dem Auftreffen der Kugel zeigt der Digital-Zähler die gemessene Fallzeit direkt an, welche wir 			neben der am Anfang gemessenen Höhe aufschreiben. Am Oszilloskop wird der zeitliche Verlauf 			von Start- und Stoppsignal aufgezeichnet, womit wir mit der Cursor-Funktion die Zeit dazwischen, wie 		in Aufgabe 4 beschrieben, ermitteln können. 
+\end{enumerate}
+
+Für jede Höheneinstellung haben wir die Messung zehn mal wiederholt, um statistische Fehler und Schwankungen  zu minimieren. 
+Insgesamt haben wir die Messungen für zehn verschiedene Fallhöhen durchgeführt. 
+
+
+\paragraph{Einstellungen am Oszilloskop:}
+Beim Oszilloskops haben wir dabei folgende Einstellungen verwendet: 
+\begin{itemize}
+	\item \textbf{Trigger:} wie oben angegeben 
+	\item \textbf{Zeitbasis:} Die horizontale Ablenkung (Sec/Div) wählen wir so, dass sowohl der Start-Puls, als 		auch der Aufprall-Puls (Stopp) auf dem Schirm des Oszilloskops sichtbar sind, in unserem Fall sind 			dies \SI{500}{\milli\second} pro Kästchen, um die Zeit später besser ablesen zu können, haben wir die 		Skalierung auf bis zu  \SI{250}{\micro\second} erhöht. 
+	\item \textbf{Messung: } Zur genauen Ablesung wird die Zeitbasis für das Stoppsignal reingezoomt (Zoom-		Funktion), um den exakten Zeitpunk des ersten Kontakts mithilfe der Cursor-Funktion zu bestimmen. 
+\end{itemize}
+
+
+\paragraph{Messbereich}
+Unser Messbereich für die Fallhöhe der Stahlkugel betrug zwischen \SI{9,9}{\centi\meter} und \SI{84,9}{\centi\meter}. Dazwischen haben wir versucht so viel Variation in der Höhe rein zu bekommen wie es nur geht. 
+
+
+\newpage
+
+
+
+\begin{aufgabe}{Rohdaten für Messung mit Digital-Zähler}
+  Tabellieren Sie die mit dem Digital-Zähler aufgezeichneten
+  Fallzeiten in Abhängigkeit der Höheneinstellung.
+\end{aufgabe}
+
+Die folgende Tabelle \ref{tab:digital} zeigt die gemessenen Fallzeiten $t_i$ für verschiedenen Fallhöhen $h_i$. Für jede Höhe haben wir 10 Einzelmessungen durchgeführt. 
+\begin{table}[H]
+    \centering
+   
+    \caption{Messdaten des Digital-Zählers: Fallzeiten $t$ in ms für verschiedene Höhen $h$.}
+    \label{tab:digital}
+    \begin{tabular}{S[table-format=1.5] *{10}{S[table-format=3.0]} S[table-format=5.1]}
+        \toprule
+        {$h$ [m]} & {$t_1$} & {$t_2$} & {$t_3$} & {$t_4$} & {$t_5$} & {$t_6$} & {$t_7$} & {$t_8$} & {$t_9$} & {$t_{10}$} & {$\bar{t}$ [ms]} \\
+        \midrule
+        0.099 & 143 & 144 & 143 & 143 & 143 & 144 & 143 & 143 & 144 & 144 & 143.4 \\
+        0.149 & 175 & 175 & 175 & 175 & 175 & 175 & 175 & 174 & 175 & 175 & 174.9 \\
+        0.199 & 201 & 201 & 202 & 202 & 201 & 202 & 202 & 201 & 202 & 202 & 201.6 \\
+        0.249 & 225 & 225 & 225 & 225 & 225 & 225 & 225 & 225 & 225 & 225 & 225.0 \\
+        0.349 & 266 & 266 & 267 & 267 & 266 & 267 & 267 & 266 & 267 & 266 & 266.5 \\
+        0.449 & 302 & 302 & 302 & 302 & 302 & 302 & 302 & 302 & 302 & 302 & 302.0 \\
+        0.549 & 334 & 334 & 334 & 334 & 334 & 334 & 334 & 334 & 334 & 334 & 334.0 \\
+        0.649 & 363 & 363 & 363 & 364 & 363 & 363 & 363 & 363 & 363 & 363 & 363.1 \\
+        0.759 & 390 & 390 & 390 & 390 & 390 & 390 & 390 & 390 & 390 & 390 & 390.0 \\
+        0.849 & 416 & 416 & 416 & 416 & 415 & 416 & 416 & 416 & 416 & 416 & 415.9 \\
+        \bottomrule
+    \end{tabular}
+    \par\medskip
+    \footnotesize{Alle Zeitangaben $t_i$ sind in Millisekunden (ms).}
+\end{table}
+
+
+
+
+
+
+
+
+\newpage
+
+
+
+
+
+\begin{aufgabe}{Rohdaten für Messung mit Oszilloskop}
+  Zeigen Sie beispielhaft für eine Messung anhand von Screenshots des
+  Oszilloskops die Ermittlung der Fallzeit. Tabellieren Sie dann die
+  aus den Messungen mit dem Oszilloskop jeweils gewonnenen Fallzeiten
+  in Abhängigkeit der Höheneinstellung.
+\end{aufgabe}
+
+
+
+\subsection{Beispielmessung am Oszilloskop}
+Die Idee ist, dass wir die Fallzeit als Differenz zwischen dem Triggerzeitpunkt (Startsignal) und der ersten Flanke des Aufprallsignals (Stoppsignal) ermitteln können. Die Abbildung \ref{fig:oszilloskop_screen} zeigt ein typisches Signalbild mit den wichtigsten Elementen hervorgehoben. 
+
+
+\begin{figure}[H]
+   	 \centering
+	 \includegraphics[width=1.0\textwidth]{IMG_0219.jpg}
+  	  \caption{Oszillogramm einer Fallzeitmessung. Die Zeitdifferenz $\Delta t$ wird mittels Cursor zwischen der Startflanke und 			dem Beginn des Aufprallimpulses abgelesen.}
+   	  \label{fig:oszilloskop_screen}
+\end{figure}
+
+Am Anfang ist des Einzelversuches ist die Kugel in der oberen Halterung befestigt. Für jede Messung verwenden wir oben angegeben die Einstellung \textit{Single Sequence}, das bedeutet, dass das Oszilloskop nicht dauerhaft misst, sondern Einzelmessungen durchführt. Die Messung startet, sobald die Triggerbedingung erfüllt ist (im Screenshot unten links zu erkennen, für \textit{Kanal 2}). Dabei werden dann der Versuch und auch die Prähistorie eingezeichnet. Dies vereinfacht auch später die Zeitablesung, da dies automaisch $t_0$ an der Stelle definiert, an dem die Triggerbedingung erfüllt ist, also an unserem Startpunkt, wo die Kugel fällt. Dazu nehmen wir auch eine normale Abtastung (erkennbar oben links an dem Symbol rechts neben \textbf{Tek}.
+ Da wir in jedem Signalintervall einen Abtastpunkt als Signalpunkt gespeichert haben wollen und keinen Mittelwert oder Spitzenwert. 
+ 
+Am Anfang des Versuchs ist der Stromkreis nun also geschlossen und der Strom fließt. Das erkennt man an der horizontalen gelben „Linie“ am Anfang. Wenn wir die Kugel nun runterfallen lassen, ist der Stromkreis nicht mehr geschlossen, der an \textit{Kanal 1} (gelb) gemessene Strom fällt also rasant ab. Die erdbezogene Nulllinie für \textit{Kanal 1} setzen wir dann auf die quasi horizontale Linie, also dort wo konstanter Strom durch den Stromkreis fließt. Um alle wichtigen Elemente gut erkennen zu können, haben wir auch darauf geachtet mit dem \textit{ SEC/DIV }- Skalierer die X-Achse so zu skalieren, dass die Zeit die gemessen wird, ca. gleich groß ist wie eine Kästchenbreite ist (siehe im Bild Skalierung pro Kästchen \SI{500}{\milli\second} und wie wir später erkennen gemessene Zeit liegt bei \SI{416,4}{\milli\second}). 
+Ist die Kugel auf der Auffangfläche aufgekommen, fließt wieder ein Strom, den wir nun mit \textit{ Kanal 2 } (blau) messen. Wenn wir uns die blauen Linien anschauen, erkennen wir am Anfang erst eine Spannung von $0V$, da bis die Kugel unten ankommt, kein Strom fließt. Das ist die eben gemeinte „Prähistorie“, bevor eine positive Flanke von dem Gerät erkannt wurde. Dies ist für \texit{Kanal 2} auch unsere erdbezogene Nulllinie. Danach erkennen wir auf dem Screenshot nun zwei vertikale Ausschläge in der blauen horizontalen Linie. Um die Zeit zu ermitteln, interessieren wir uns nur für die erste. Für die richtige Auswertung zoomen wir an der Stelle nun deutlich weiter rein. Dafür verschieben wir als erstes wie in Abbildung \ref{fig:osz_b} die gesamte Messung nach so weit es geht nach links, damit wir danach genug  "Platz" haben für das gezoomte Bild auf dem Bildschirm. 
+
+\newpage
+
+\begin{figure}[H]
+   	 \centering
+	 \includegraphics[width=0.65\textwidth]{osz_b_2.jpg}
+  	  \caption{Oszillogramm, Signale verschoben }
+   	  \label{fig:osz_b}
+\end{figure}
+
+In unserem Fall haben wir wie in Abbildung \ref{fig:osz_c} jeweils bis \SI{250}{\micro\second} pro Kästchen reingezoomt, um eine genaue Zeit ablesen zu können. Im gezoomten Bild erkennen wir wie in der Zeichnung \ref{fig:osz_c}  eine Gerade die von $0V$ auf die höchste Spannung ansteigt. 
+
+\begin{figure}[H]
+   	 \centering
+	 \includegraphics[width=0.85\textwidth]{Untitled-36.jpg}
+  	  \caption{Oszillogramm, Signale verschoben }
+   	  \label{fig:osz_c}
+\end{figure}
+
+Unseren Cursor vom Stoppsignal von dem Oszilloskop drehen wir nun so lange, bis der maximale Wert des Stoppsignals auf der Y-Achse liegt. Dies sieht fast genauso wie \ref{fig:osz_c} aus, nur genau so verschoben, dass es exakt mittig liegt, weswegen wir hier auf ein weiteres Foto/Zeichnung verzichten. Nun können wir die Zeit, die seit unserem gesetzten Nullzeitpunkt (durch den Trigger) bis zu Y-Achse messen. Auf der rechten Seite oben steht nun \textit{M Pos: } \SI{416,4}{\milli\second}. Dies ist unsere gesuchte Zeit $\Delta t$. 
+Die zweite blaue vertikale Linie entsteht, da die Kugel nach dem ersten Aufprall wieder nach oben springt, und dann nochmals den Stromkreis bei \textit{Kanal 2 }  öffnet und beim erneuten Aufprall schließt. Für die Zeitmessung des Fallens der Kugel, ist dies aber uninteressant. Überhalb der Messung steht in rot noch \textit{ Acq Complete}, das bedeutet nur, dass die Messung vollständig abgeschlossen wurde. 
+
+\subsection{Messdaten Oszillopskop}
+Die Tabelle \ref{tab:oszilloskop_full} fasst die mittels Oszilloskop und Cursor-Auswertung bestimmten Fallzeiten zusammen. Aufgrund der höheren Auflösung des Oszilloskops und der damit genaueren Ablesung der Werte, sind die Einzelwerte präziser als beim Digitalzähler angegeben. 
+
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Gemessene Fallzeiten der Stahlkugel für die 10 Fallhöhen mittels des Oszilloskops.}
+    \label{tab:oszilloskop_full}
+
+    \begin{tabular}{
+        S[table-format=1.3]
+        *{10}{S[table-format=3.2]}
+    }
+        \toprule
+        {$h$ [m]} &
+        {$t_1$} & {$t_2$} & {$t_3$} & {$t_4$} & {$t_5$} &
+        {$t_6$} & {$t_7$} & {$t_8$} & {$t_9$} & {$t_{10}$} \\
+        \midrule
+        0.099 & 142.48 & 142.52 & 142.48 & 142.52 & 142.40 & 142.52 & 142.56 & 142.60 & 142.64 & 143.52 \\
+        0.149 & 173.52 & 175.60 & 173.60 & 174.56 & 173.54 & 173.48 & 173.60 & 173.72 & 173.40 & 174.36 \\
+        0.199 & 201.64 & 202.48 & 202.64 & 202.60 & 202.90 & 202.08 & 202.88 & 201.96 & 201.92 & 202.96 \\
+        0.249 & 225.44 & 225.64 & 225.28 & 225.16 & 225.80 & 225.84 & 225.12 & 225.96 & 225.96 & 225.60 \\
+        0.349 & 267.40 & 265.52 & 267.48 & 265.48 & 267.44 & 267.48 & 267.52 & 267.48 & 265.56 & 267.44 \\
+        0.449 & 303.64 & 303.68 & 303.52 & 303.56 & 303.44 & 301.36 & 301.44 & 301.52 & 301.40 & 303.44 \\
+        0.549 & 333.64 & 335.52 & 335.44 & 335.48 & 335.56 & 335.44 & 334.48 & 335.56 & 335.44 & 335.36 \\
+        0.649 & 363.52 & 363.48 & 363.52 & 363.44 & 364.52 & 363.56 & 363.48 & 363.40 & 363.60 & 364.56 \\
+        0.759 & 391.56 & 391.52 & 391.00 & 391.56 & 389.48 & 391.64 & 391.48 & 389.40 & 389.40 & 391.52 \\
+        0.849 & 415.56 & 415.52 & 415.48 & 415.60 & 415.80 & 415.56 & 415.68 & 417.60 & 416.56 & 415.52 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+
+
+\begin{aufgabe}{Auswertung}
+  Bestimmen Sie für beide Arten der Messung für jede Höheneinstellung
+  die mittlere Fallzeit und ihren statistischen Fehler. Tragen Sie die
+  Fallhöhe als Funktion der Fallzeit auf und passen Sie ein Polynom
+  2.~Grades an. Bestimmen Sie die Fallbeschleunigung $g$ und ihren
+  Fehler. Vergleichen Sie die Ergebnisse der Messungen mit
+  Digital-Zähler und Oszilloskop und berechnen Sie das gewichtete
+  Mittel für $g$. Vergleichen Sie mit dem Literaturwert.
+\end{aufgabe}
+
+Zur Bestimmung der Fallbeschleunigung $g$ wurde mithilfe eines Zeitmessers sowie eines Oszilloskops die Falldauer einer Kugel aus verschiedenen Höhen aufgezeichnet. Die verwendeten Höhen betrugen
+$9{,}9\,\mathrm{cm}$, $14{,}9\,\mathrm{cm}$, $19{,}9\,\mathrm{cm}$, $24{,}9\,\mathrm{cm}$, $34{,}9\,\mathrm{cm}$, $44{,}9\,\mathrm{cm}$, $54{,}9\,\mathrm{cm}$, $64{,}9\,\mathrm{cm}$, $74{,}9\,\mathrm{cm}$ und $84{,}9\,\mathrm{cm}$.
+Für jede der zehn unterschiedlichen Höhen wurden jeweils zehn Zeitmessungen durchgeführt. Aus diesen Messungen wurden anschließend der Mittelwert sowie dessen Unsicherheit bestimmt. Diese Größen bilden die Grundlage des Datensatzes, auf den im Folgenden ein Polynom zweiten Grades angepasst wird.  
+
+Die Messungen mit Zeitmesser und Oszilloskop erfolgten simultan und liefern zwei unterschiedliche Werte für $g$. Dabei ist zu erwarten, dass die Messungen mit dem Oszilloskop eine deutlich höhere Präzision aufweisen.
+
+\subsection{Bestimmung der Zeitmittelwerte und statistischen Unsicherheiten}
+
+Für jede Höhe $h_n$ wurden zehn Zeitmesswerte $t_i$ aufgenommen. Zur Reduktion zufälliger statistischer Schwankungen wird für jede Höhe der Mittelwert gebildet und mithilfe der Standardabweichung die statistische Unsicherheit abgeschätzt:
+\[
+\overline{t}_n = \frac{1}{10}\sum_{i=1}^{10} t_i
+\]
+\[
+\sigma_{t_n} = \sqrt{\frac{1}{9}\sum_{i=1}^{10}\left(t_i - \overline{t}_n\right)^2}
+\]
+\[
+\sigma_{\overline{t}_n,\mathrm{stat}} = \frac{\sigma_{t_n}}{\sqrt{10}}
+\]
+Dabei bezeichnet $\overline{t}_n$ den Zeitmittelwert, der später für die Anpassung verwendet wird, und $\sigma_{\overline{t}_n,\mathrm{stat}}$ die statistische Unsicherheit dieses Mittelwertes.
+
+Im Folgenden sind die Ergebnisse der Messreihen mit Zeitmesser und Oszilloskop tabellarisch dargestellt.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+\hline
+$n$ & $h\,(\mathrm{cm})$ & $\bar{t}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{stat}}\,(\mathrm{ms})$ \\
+\hline
+1 & 9.9 & 143.4 & 0.16 \\
+2 & 14.9 & 174.9 & 0.10 \\
+3 & 19.9 & 201.6 & 0.16 \\
+4 & 24.9 & 225.0 & 0.00 \\
+5 & 34.9 & 266.5 & 0.17 \\
+6 & 44.9 & 302.0 & 0.00 \\
+7 & 54.9 & 334.0 & 0.00 \\
+8 & 64.9 & 363.1 & 0.10 \\
+9 & 74.9 & 390.0 & 0.00 \\
+10 & 84.9 & 415.9 & 0.10 \\
+\hline
+\end{tabular}
+\caption{Ergebnisse Mittelwerte und statistische Fehler der 10 Messreihen mit Zeitmesser}
+\end{table}
+
+\newpage 
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+\hline
+$n$ & $h\,(\mathrm{cm})$ & $\bar{t}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{stat}}\,(\mathrm{ms})$ \\
+\hline
+1 & 9.9 & 142.62 & 0.10 \\
+2 & 14.9 & 173.94 & 0.22 \\
+3 & 19.9 & 202.41 & 0.15 \\
+4 & 24.9 & 225.58 & 0.10 \\
+5 & 34.9 & 266.88 & 0.30 \\
+6 & 44.9 & 302.70 & 0.35 \\
+7 & 54.9 & 335.19 & 0.20 \\
+8 & 64.9 & 363.71 & 0.14 \\
+9 & 74.9 & 390.90 & 0.32 \\
+10 & 84.9 & 415.89 & 0.22 \\
+\hline
+\end{tabular}
+\caption{Ergebnisse der 10 Messreihen mit Oszilloskop}
+\end{table}
+
+Auffällig ist, dass bei einigen Messreihen mit dem Zeitmesser die berechnete statistische Unsicherheit des Mittelwertes gleich null ist. Dies ist nicht darauf zurückzuführen, dass die Unsicherheit tatsächlich verschwindet, sondern darauf, dass die Zeitauflösung des Zeitmessers $0{,}5\,\mathrm{ms}$ beträgt und die statistische Streuung kleiner ist als diese Auflösung. In solchen Fällen ist der statistische Fehler experimentell nicht auflösbar und wird im Folgenden vernachlässigt.
+
+
+
+\subsection*{Unsicherheit der Höhenmessung}
+
+Die Höhe wurde mit einem Maßband der EG-Klasse~2 bestimmt und besitzt daher eine Toleranz von $\pm 0{,}7\,\mathrm{mm}$. Unter der Annahme einer Gleichverteilung wird dieser Beitrag mit dem Faktor $1/\sqrt{3}$ berücksichtigt. Zusätzlich wird von einer Ablesegenauigkeit von $1\,\mathrm{mm}$ ausgegangen, was unter der Annahme einer Gleichverteilung einem Fehlerbeitrag von $1/\sqrt{12}\,\mathrm{mm}$ entspricht.  
+
+Die kombinierte Unsicherheit der Höhe ergibt sich somit zu
+\[
+\sigma_s = \sqrt{\left(\frac{1}{\sqrt{12}}\right)^2 + \left(\frac{0{,}7}{\sqrt{3}}\right)^2}
+= 0{,}50\,\mathrm{mm}.
+\]
+
+
+
+\subsection{Gesamtunsicherheit der Zeitmessung}
+
+Zusätzlich zur statistischen Unsicherheit muss die durch die Zeitauflösung der Messmethoden verursachte Auflösungsunsicherheit berücksichtigt werden. Diese beträgt für den Zeitmesser $\pm 0{,}5\,\mathrm{ms}$ und für das Oszilloskop um einen Faktor~10 geringer $\pm 0{,}05\,\mathrm{ms}$. Unter der Annahme einer Gleichverteilung wird auch hier durch $\sqrt{3}$ dividiert.
+
+Damit ergibt sich die Gesamtunsicherheit der Zeitmittelwerte zu:
+
+Für den Zeitmesser:
+\[
+\sigma_{\overline{t}_n,\mathrm{gesamt}} =
+\sqrt{\sigma_{\overline{t}_n,\mathrm{stat}}^2 +
+\left(\frac{0{,}5}{\sqrt{3}}\right)^2}\,\mathrm{ms}.
+\]
+
+Für das Oszilloskop:
+\[
+\sigma_{\overline{t}_n,\mathrm{gesamt}} =
+\sqrt{\sigma_{\overline{t}_n,\mathrm{stat}}^2 +
+\left(\frac{0{,}05}{\sqrt{3}}\right)^2}\,\mathrm{ms}.
+\]
+
+Die finalen Ergebnisse der Messreihen mit Zeitmesser und Oszilloskop einschließlich der Gesamtunsicherheiten sind nachfolgend tabellarisch dargestellt.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+$n$ & $h\,(\mathrm{cm})$ & $\bar{t}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{stat}}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{gesamt}}\,(\mathrm{ms})$ \\
+\hline
+1 & 9.9 & 143.4 & 0.16 & 0.33 \\
+2 & 14.9 & 174.9 & 0.10 & 0.31 \\
+3 & 19.9 & 201.6 & 0.16 & 0.33 \\
+4 & 24.9 & 225.0 & 0.00 & 0.29 \\
+5 & 34.9 & 266.5 & 0.17 & 0.34 \\
+6 & 44.9 & 302.0 & 0.00 & 0.29 \\
+7 & 54.9 & 334.0 & 0.00 & 0.29 \\
+8 & 64.9 & 363.1 & 0.10 & 0.31 \\
+9 & 74.9 & 390.0 & 0.00 & 0.29 \\
+10 & 84.9 & 415.9 & 0.10 & 0.31 \\
+\hline
+\end{tabular}
+\caption{Mittelwerte und Gesamtfehler der 10 Messreihen mit Zeitmesser}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+$n$ & $h\,(\mathrm{cm})$ & $\bar{t}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{stat}}\,(\mathrm{ms})$ & $\sigma_{\bar{t},\text{gesamt}}\,(\mathrm{ms})$ \\
+\hline
+1 & 9.9 & 142.62 & 0.10 & 0.10 \\
+2 & 14.9 & 173.94 & 0.22 & 0.22 \\
+3 & 19.9 & 202.41 & 0.15 & 0.15 \\
+4 & 24.9 & 225.58 & 0.10 & 0.11 \\
+5 & 34.9 & 266.88 & 0.30 & 0.30 \\
+6 & 44.9 & 302.70 & 0.35 & 0.35 \\
+7 & 54.9 & 335.19 & 0.20 & 0.20 \\
+8 & 64.9 & 363.71 & 0.14 & 0.14 \\
+9 & 74.9 & 390.90 & 0.32 & 0.32 \\
+10 & 84.9 & 415.89 & 0.22 & 0.22 \\
+\hline
+\end{tabular}
+\caption{Mittelwerte und Gesamtfehler der 10 Messreihen mit Oszilloskop}
+\end{table}
+
+
+
+
+\subsection*{Anpassung der Daten}
+
+Da sowohl in der Zeit als auch in der Distanz Messunsicherheiten vorliegen, ist die Methode der kleinsten Quadrate nicht geeignet. Stattdessen wird eine Orthogonal Distance Regression (ODR) verwendet, konkret das Modul \texttt{scipy.odr} (siehe \texttt{mod\_433991\_454624\_1M4\_odr\_fit\_1.py} und \texttt{mod\_433991\_454624\_1M4\_odr\_fit\_2.py}).  
+
+Dabei wird ein Polynom zweiten Grades der Form
+\[
+f(x) = a x^2 + b x + c
+\]
+an die Daten angepasst.
+\newpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.75]{figure_plot_1.png}
+\caption{Datenpunkte und Anpassung an die Zeitmesserwerte sowie orthogonale Residuen. Angepasste Funktion: $f(x)=a x^2 + b x + c$, $a = 4{,}826 \pm 0{,}026\,\mathrm{m/s^2}$, $b = 0{,}058 \pm 0{,}014\,\mathrm{m/s}$, $c = -0{,}0087 \pm 0{,}0017\,\mathrm{m}$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.75]{residuen_richtung_1.png}
+\caption{Richtungsabhängige Residuen der Anpassung an die Zeitmesserwerte. $\chi^2 = 2{,}092$, $\chi^2/\mathrm{dof} = 0{,}299$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.75]{figure_plot_2.png}
+\caption{Datenpunkte und Anpassung an die Oszilloskopwerte sowie orthogonale Residuen. Angepasste Funktion: $f(x)=a x^2 + b x + c$, $a = 4{,}95 \pm 0{,}051\,\mathrm{m/s^2}$, $b = -0{,}024 \pm 0{,}027\,\mathrm{m/s}$, $c = 0{,}0021 \pm 0{,}0034\,\mathrm{m}$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.75]{residuen_richtung_2.png}
+\caption{Richtungsabhängige Residuen der Anpassung an die Oszilloskopwerte. $\chi^2 = 13{,}013$, $\chi^2/\mathrm{dof} = 1{,}859$.}
+\end{figure}
+
+Die Anpassung an die Zeitmesserwerte liefert ein sehr kleines $\chi^2/\mathrm{dof}=0{,}299$, was auf eine Überschätzung der angenommenen zufälligen Unsicherheiten oder auf Korrelationen der Messfehler hindeuten kann. Die Anpassung ergibt zudem eine Anfangsgeschwindigkeit von $0{,}058 \pm 0{,}014\,\mathrm{m/s}$ sowie eine räumliche Verschiebung von $-0{,}0087 \pm 0{,}0017\,\mathrm{m}$. Beide Werte liegen in einem akzeptablen Bereich, da kleine Anfangsgeschwindigkeiten und Verschiebungen nicht ausgeschlossen werden können und das Ergebnis nur geringfügig verfälschen.  
+
+Im orthogonalen Residuum ist ein wellenförmiges Muster erkennbar, was üblicherweise darauf hindeutet, dass das verwendete Modell nicht vollständig ausreichend ist und beispielsweise ein Polynom höheren Grades hätte verwendet werden müssen. Unter der Grundannahme eines vernachlässigbaren Luftwiderstands wurde jedoch ein Polynom zweiten Grades gewählt. Angesichts des orthogonalen Residuums sollte diese Annahme gegebenenfalls überdacht werden. Zusammenfassend ist die Anpassung mit $\chi^2/\mathrm{dof}=0{,}299$ und dem erkennbaren Muster im orthogonalen Residuum nicht optimal, aber in Anbetracht der geringen Freiheitsgrade ausreichend und nicht statistisch unmöglich. Das Ergebnis sollte jedoch mit entsprechender Skepsis betrachtet werden.
+
+Es gilt:
+\[
+a = \frac{1}{2} g = 4{,}826 \pm 0{,}026\,\mathrm{m/s^2}.
+\]
+
+Die Anpassung an die Oszilloskopmesswerte ergibt ein größeres $\chi^2/\mathrm{dof}=1{,}859$, was auf eine mögliche Unterschätzung der Fehler hindeutet. Die resultierende Anfangsgeschwindigkeit beträgt $-0{,}024 \pm 0{,}027\,\mathrm{m/s}$ und die räumliche Verschiebung $0{,}0021 \pm 0{,}0034\,\mathrm{m}$. Auch diese Werte liegen in einem akzeptablen Bereich. Im Gegensatz zur Zeitmesseranpassung ist hier kein vergleichbares Muster in den orthogonalen Residuen erkennbar. In Anbetracht der simultanen Messungen spricht dies dafür, dass das zuvor beobachtete Muster nicht auf ein unzureichendes Modell zurückzuführen ist, sondern durch statistisches Rauschen der Zeitmessmethode verursacht wurde. Insgesamt ist diese zweite Anpassung deutlich besser und im Rahmen der geringen Anzahl an Datenpunkten und Freiheitsgraden plausibel.
+
+Es gilt:
+\[
+a = \frac{1}{2} g = 4{,}953 \pm 0{,}051\,\mathrm{m/s^2}.
+\]
+
+\subsection*{Bestimmung von $g$ und Vergleich mit Literaturwerten}
+
+Damit ergeben sich für die Fallbeschleunigung aus den beiden Messmethoden:
+\[
+g_{\mathrm{zm}} = 2a = 9{,}652 \pm 0{,}052\,\mathrm{m/s^2},
+\]
+\[
+g_{\mathrm{osci}} = 2a = 9{,}906 \pm 0{,}12\,\mathrm{m/s^2}.
+\]
+
+Der normierte Abstand der beiden Ergebnisse beträgt:
+\[
+n_g = \frac{|g_{\mathrm{zm}} - g_{\mathrm{osci}}|}{\sqrt{\sigma_{g_{\mathrm{zm}}}^2 + \sigma_{g_{\mathrm{osci}}}^2}} = 1{,}94.
+\]
+
+Der Sigma-Abstand liegt somit noch im akzeptablen Bereich für die Bildung eines gewichteten Mittelwertes. Allerdings deutet die schlechte Güte der Zeitmesseranpassung auf relevante systematische Unterschiede hin, sodass der gewichtete Mittelwert nur mit eingeschränktem Vertrauen bestimmt wird.
+
+Der gewichtete Mittelwert ergibt sich zu:
+\[
+g_{\mathrm{final}} =
+\frac{g_{\mathrm{zm}}/\sigma_{g_{\mathrm{zm}}}^2 + g_{\mathrm{osci}}/\sigma_{g_{\mathrm{osci}}}^2}
+{1/\sigma_{g_{\mathrm{zm}}}^2 + 1/\sigma_{g_{\mathrm{osci}}}^2}
+= 9{,}693\,\mathrm{m/s^2},
+\]
+\[
+\sigma_{g,\mathrm{final}} =
+\sqrt{\frac{1}{1/\sigma_{g_{\mathrm{zm}}}^2 + 1/\sigma_{g_{\mathrm{osci}}}^2}}
+= 0{,}048\,\mathrm{m/s^2}.
+\]
+
+Damit ergibt sich:
+\[
+g_{\mathrm{final}} = 9{,}693 \pm 0{,}048\,\mathrm{m/s^2}.
+\]
+
+Zum Vergleich wird der Literaturwert der BKG (DHSN2016) für den Messort (Breite $50{,}7811^\circ$, Länge $6{,}0496^\circ$, Höhe $\approx 200\,\mathrm{m}$) herangezogen:
+\[
+g_{\mathrm{BKG}} = 9{,}810883\,\mathrm{m/s^2}.
+\]
+
+Der normierte Abstand beträgt:
+\[
+\frac{|g_{\mathrm{final}} - g_{\mathrm{BKG}}|}{\sigma_{g,\mathrm{final}}} = 2{,}46.
+\]
+
+Das Ergebnis stimmt grob mit dem Literaturwert überein, zeigt jedoch eine statistisch signifikante Abweichung. Diese ist vermutlich hauptsächlich auf die geringe Güte der Zeitmesseranpassung zurückzuführen.
+
+Wird ausschließlich das Ergebnis der Oszilloskopanpassung betrachtet, so ergibt sich:
+\[
+\frac{|g_{\mathrm{osci}} - g_{\mathrm{BKG}}|}{\sigma_{g_{\mathrm{osci}}}} = 0{,}79.
+\]
+
+Dieses Resultat stimmt sehr gut mit dem Literaturwert überein, was darauf hindeutet, dass das Einbeziehen der Zeitmessermessungen die Auswertung verfälscht. Die zuvor geäußerte Skepsis gegenüber der Zeitmesseranpassung ist somit gerechtfertigt. In Anbetracht dieser Tatsachen ist $g_{\mathrm{osci}}$ als wesentlich verlässlicher als $g_{\mathrm{zm}}$ und der daraus gebildete gewichtete Mittelwert anzusehen.
+
+
